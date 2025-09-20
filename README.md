@@ -71,3 +71,10 @@ Given a denormalized CSV file containing logs of music events, the task was to:
 
 ## 📸 Sample Output
 
+```text
+Artist: Faithless, Song: Music Matters (Mark Knight Dub), Length: 495.31
+Artist: Down To The Bone, Song: Keep On Keepin' On, User: Sylvie Cruz
+User: Jacqueline Lynch
+User: Tegan Levine
+User: Sara Johnson
+
