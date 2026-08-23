@@ -1,9 +1,7 @@
-# 🎧 Cassandra Data Modeling – Music Streaming App
+# Cassandra Data Modeling – Music Streaming App
 
 This project demonstrates how to design and implement a NoSQL data model in **Apache Cassandra** to support specific analytical queries on user activity from a music streaming app.
 
-> ✅ Built as part of the **Data Engineering Nanodegree**  
-> ✅ Focused on **query-first design** for Apache Cassandra
 
 ---
 
@@ -17,7 +15,7 @@ This project demonstrates how to design and implement a NoSQL data model in **Ap
 
 ---
 
-## 🎯 Project Objective
+## Project Objective
 
 Given a denormalized CSV file containing logs of music events, the task was to:
 
@@ -32,7 +30,7 @@ Given a denormalized CSV file containing logs of music events, the task was to:
 
 ---
 
-## 🧪 Technologies Used
+## Technologies Used
 
 - Python 3
 - Apache Cassandra (`cassandra-driver`)
@@ -41,35 +39,35 @@ Given a denormalized CSV file containing logs of music events, the task was to:
 
 ---
 
-## 🔍 Query Summary + Table Design
+## Query Summary + Table Design
 
-### 🔹 Query 1  
+### Query 1  
 **Q:** Get artist, song title, and song length for a given `session_id` and `item_in_session`  
-📄 Table: `songplays_by_session_item`  
-🔑 PK: `((session_id), item_in_session)`
+Table: `songplays_by_session_item`  
+PK: `((session_id), item_in_session)`
 
-### 🔹 Query 2  
+### Query 2  
 **Q:** Get artist, song, and user full name for a given `user_id` and `session_id`, sorted by `item_in_session`  
-📄 Table: `songplays_by_user_session`  
-🔑 PK: `((user_id, session_id), item_in_session)`
+Table: `songplays_by_user_session`  
+PK: `((user_id, session_id), item_in_session)`
 
-### 🔹 Query 3  
+### Query 3  
 **Q:** Get all users (first and last name) who listened to a given song  
-📄 Table: `users_by_song`  
-🔑 PK: `((song_title), user_id)`
+Table: `users_by_song`  
+PK: `((song_title), user_id)`
 
 ---
 
-## 🧠 Best Practices Followed
+## Best Practices Followed
 
-- ✅ Partition and clustering columns listed **first** in `CREATE TABLE` and `INSERT`
-- ✅ Used **`IF NOT EXISTS`** for safe table creation
-- ✅ Only selected necessary fields (no `SELECT *`)
-- ✅ Tables dropped at the end to avoid duplication
+- Partition and clustering columns listed **first** in `CREATE TABLE` and `INSERT`
+- Used **`IF NOT EXISTS`** for safe table creation
+- Only selected necessary fields (no `SELECT *`)
+- Tables dropped at the end to avoid duplication
 
 ---
 
-## 📸 Sample Output
+## Sample Output
 
 ```text
 Artist: Faithless, Song: Music Matters (Mark Knight Dub), Length: 495.31
